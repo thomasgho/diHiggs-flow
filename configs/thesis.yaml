@@ -1,0 +1,38 @@
+# Settings used in the thesis: 4b events, flow trained in CR + VR.
+# `data` must point at the event table (see the README for its columns).
+data: data/events.parquet
+output_dir: runs/thesis
+seed: 0
+device: auto
+
+selection:
+  ntag: 4
+  exclude_vbf: true
+  max_deta_hh: 1.5
+
+massplane:
+  bins: [50, 50]
+  length_scale: [50.0, 50.0]
+  length_scale_bounds: [20.0, 150.0]
+  n_samples: 100000
+
+flow:
+  type: spline_autoregressive
+  num_transforms: 2
+  hidden_dims: [20, 20, 20, 20, 20]
+  permute: true
+  count_bins: 10
+  bound: 3.0
+  order: linear
+
+training:
+  region: CRVR
+  batch_size: 4096
+  epochs: 25
+  lr: 5.0e-3
+  weight_decay: 1.0e-5
+  val_fraction: 0.1
+  bootstraps: 25
+  resample: true
+  max_retries: 5
+  log_every: 10
