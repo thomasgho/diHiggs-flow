@@ -29,6 +29,9 @@ dependencies = [
 [project.optional-dependencies]
 hdf5 = ["tables>=3.9"]
 
+[project.scripts]
+dihiggs-flow = "dihiggs_flow.cli:main"
+
 [project.urls]
 Repository = "https://github.com/thomasgho/diHiggs-flow"
 
