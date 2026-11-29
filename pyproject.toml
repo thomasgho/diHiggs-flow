@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dihiggs-flow"
+dynamic = ["version"]
+description = "Data-driven di-Higgs background estimation with conditional normalizing flows"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Thomas Ghorbanian" }]
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "pyarrow>=14",
+    "pyro-ppl>=1.9",
+    "pyyaml>=6.0",
+    "scikit-learn>=1.4",
+    "torch>=2.2",
+]
+
+[project.optional-dependencies]
+hdf5 = ["tables>=3.9"]
+
+[project.urls]
+Repository = "https://github.com/thomasgho/diHiggs-flow"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10",
+    "pandas-stubs",
+    "pre-commit>=3.7",
+    "pytest>=8.0",
+    "ruff>=0.6",
+    "types-PyYAML",
+    "vector>=1.4",
+]
+
+[tool.hatch.version]
+path = "src/dihiggs_flow/__init__.py"
+
+[tool.ruff]
+line-length = 99
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "C4", "NPY", "PT", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["dihiggs_flow"]
+
+[tool.mypy]
+files = ["src"]
+python_version = "3.12"
+disallow_untyped_defs = true
+no_implicit_optional = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+
+[[tool.mypy.overrides]]
+module = ["pyro.*", "sklearn.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--strict-markers"]
+filterwarnings = [
+    # vector sets array.dtype, deprecated in NumPy 2.5
+    "ignore:Setting the dtype:DeprecationWarning:vector",
+]

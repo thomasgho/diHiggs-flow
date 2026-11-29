@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+build/
+dist/
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# local inputs and run outputs
+/data/
+/runs/
